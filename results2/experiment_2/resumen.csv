@@ -1,0 +1,13 @@
+nivel,variable,protocolo,repeticiones,accesos_media,accesos_std,aciertos_media,aciertos_std,fallos_media,fallos_std,busrd_media,busrd_std,busrdx_media,busrdx_std,busupgr_media,busupgr_std,intervenciones_media,intervenciones_std,invalidaciones_media,invalidaciones_std,act_memoria_media,act_memoria_std,writebacks_media,writebacks_std,fallos_escritura_media,fallos_escritura_std,trafico_bytes_media,trafico_bytes_std,mensajes_bus_media,mensajes_bus_std,mensajes_por_1000_media,mensajes_por_1000_std,invalidaciones_por_1000_media,invalidaciones_por_1000_std,tasa_aciertos_pct_media,tasa_aciertos_pct_std
+4,separacion_bytes,MSI,1,4000,0,0,0,4000,0,0,0,4000,0,0,0,3999,0,3999,0,3999,0,0,0,4000,0,144000,0,4000,0,1000.0,0,999.75,0,0.0,0
+4,separacion_bytes,MESI,1,4000,0,0,0,4000,0,0,0,4000,0,0,0,3999,0,3999,0,3999,0,0,0,4000,0,144000,0,4000,0,1000.0,0,999.75,0,0.0,0
+4,separacion_bytes,MOESI,1,4000,0,0,0,4000,0,0,0,4000,0,0,0,3999,0,3999,0,0,0,0,0,4000,0,144000,0,4000,0,1000.0,0,999.75,0,0.0,0
+16,separacion_bytes,MSI,1,4000,0,0,0,4000,0,0,0,4000,0,0,0,3998,0,3998,0,3998,0,0,0,4000,0,144000,0,4000,0,1000.0,0,999.5,0,0.0,0
+16,separacion_bytes,MESI,1,4000,0,0,0,4000,0,0,0,4000,0,0,0,3998,0,3998,0,3998,0,0,0,4000,0,144000,0,4000,0,1000.0,0,999.5,0,0.0,0
+16,separacion_bytes,MOESI,1,4000,0,0,0,4000,0,0,0,4000,0,0,0,3998,0,3998,0,0,0,0,0,4000,0,144000,0,4000,0,1000.0,0,999.5,0,0.0,0
+32,separacion_bytes,MSI,1,4000,0,3996,0,4,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,4,0,144,0,4,0,1.0,0,0.0,0,99.9,0
+32,separacion_bytes,MESI,1,4000,0,3996,0,4,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,4,0,144,0,4,0,1.0,0,0.0,0,99.9,0
+32,separacion_bytes,MOESI,1,4000,0,3996,0,4,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,4,0,144,0,4,0,1.0,0,0.0,0,99.9,0
+64,separacion_bytes,MSI,1,4000,0,3996,0,4,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,4,0,144,0,4,0,1.0,0,0.0,0,99.9,0
+64,separacion_bytes,MESI,1,4000,0,3996,0,4,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,4,0,144,0,4,0,1.0,0,0.0,0,99.9,0
+64,separacion_bytes,MOESI,1,4000,0,3996,0,4,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,4,0,144,0,4,0,1.0,0,0.0,0,99.9,0
