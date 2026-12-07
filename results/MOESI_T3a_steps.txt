@@ -1,0 +1,32 @@
+[1] P0 W 0x0100 = 1 | FALLO | bus: BusRdX
+  P0: I→M  P1: I  P2: I
+  dato desde memoria: 0; nuevo valor: 1
+[2] P1 W 0x0104 = 2 | FALLO | bus: BusRdX
+  P0: M→I  P1: I→M  P2: I
+  dato desde P0: 0; nuevo valor: 2
+  intervenciones: +1; invalidaciones: +1
+[3] P0 W 0x0100 = 3 | FALLO | bus: BusRdX
+  P0: I→M  P1: M→I  P2: I
+  dato desde P1: 1; nuevo valor: 3
+  intervenciones: +1; invalidaciones: +1
+[4] P1 W 0x0104 = 4 | FALLO | bus: BusRdX
+  P0: M→I  P1: I→M  P2: I
+  dato desde P0: 2; nuevo valor: 4
+  intervenciones: +1; invalidaciones: +1
+[5] P0 W 0x0100 = 5 | FALLO | bus: BusRdX
+  P0: I→M  P1: M→I  P2: I
+  dato desde P1: 3; nuevo valor: 5
+  intervenciones: +1; invalidaciones: +1
+[6] P1 W 0x0104 = 6 | FALLO | bus: BusRdX
+  P0: M→I  P1: I→M  P2: I
+  dato desde P0: 4; nuevo valor: 6
+  intervenciones: +1; invalidaciones: +1
+[7] P0 W 0x0100 = 7 | FALLO | bus: BusRdX
+  P0: I→M  P1: M→I  P2: I
+  dato desde P1: 5; nuevo valor: 7
+  intervenciones: +1; invalidaciones: +1
+[8] P1 W 0x0104 = 8 | FALLO | bus: BusRdX
+  P0: M→I  P1: I→M  P2: I
+  dato desde P0: 6; nuevo valor: 8
+  intervenciones: +1; invalidaciones: +1
+{'accesos': 8, 'aciertos': 0, 'fallos': 8, 'busrd': 0, 'busrdx': 8, 'busupgr': 0, 'intervenciones': 7, 'invalidaciones': 7, 'act_memoria': 0, 'writebacks': 0, 'fallos_escritura': 8, 'trafico_bytes': 288}

@@ -1,0 +1,15 @@
+test_negative_all (test_all_protocols.TestAllProtocols.test_negative_all) ... ok
+test_owned_upgrade (test_all_protocols.TestAllProtocols.test_owned_upgrade) ... ok
+test_reference_all (test_all_protocols.TestAllProtocols.test_reference_all) ... ok
+test_states_t1 (test_all_protocols.TestAllProtocols.test_states_t1) ... ok
+test_addresses (test_msi.TestMSI.test_addresses) ... ok
+test_bad_traces (test_msi.TestMSI.test_bad_traces) ... ok
+test_injected_error (test_msi.TestMSI.test_injected_error) ... ok
+test_reference (test_msi.TestMSI.test_reference) ... ok
+test_seed (test_msi.TestMSI.test_seed) ... ok
+test_traffic (test_msi.TestMSI.test_traffic) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.011s
+
+OK

@@ -1,0 +1,30 @@
+[1] P0 R 0x0040 | FALLO | bus: BusRd
+  P0: I→S  P1: I  P2: I
+  dato desde memoria: 0
+[2] P1 R 0x0040 | FALLO | bus: BusRd
+  P0: S  P1: I→S  P2: I
+  dato desde memoria: 0
+[3] P0 W 0x0040 = 10 | ACIERTO | bus: BusUpgr
+  P0: S→M  P1: S→I  P2: I
+  dato desde P0 (local): 0; nuevo valor: 10
+  invalidaciones: +1
+[4] P2 R 0x0040 | FALLO | bus: BusRd
+  P0: M→S  P1: I  P2: I→S
+  dato desde P0: 10
+  intervenciones: +1; act_memoria: +1
+[5] P1 W 0x0040 = 20 | FALLO | bus: BusRdX
+  P0: S→I  P1: I→M  P2: S→I
+  dato desde memoria: 10; nuevo valor: 20
+  invalidaciones: +2
+[6] P1 R 0x0040 | ACIERTO | bus: —
+  P0: I  P1: M  P2: I
+  dato desde P1 (local): 20
+[7] P2 W 0x0040 = 30 | FALLO | bus: BusRdX
+  P0: I  P1: M→I  P2: I→M
+  dato desde P1: 20; nuevo valor: 30
+  intervenciones: +1; invalidaciones: +1; act_memoria: +1
+[8] P0 R 0x0040 | FALLO | bus: BusRd
+  P0: I→S  P1: I  P2: M→S
+  dato desde P2: 30
+  intervenciones: +1; act_memoria: +1
+{'accesos': 8, 'aciertos': 2, 'fallos': 6, 'busrd': 4, 'busrdx': 2, 'busupgr': 1, 'intervenciones': 3, 'invalidaciones': 4, 'act_memoria': 3, 'writebacks': 0, 'fallos_escritura': 2, 'trafico_bytes': 220}

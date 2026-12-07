@@ -1,0 +1,13 @@
+[1] P0 R 0x0080 | FALLO | bus: BusRd
+  P0: I→E  P1: I  P2: I
+  dato desde memoria: 0
+[2] P0 W 0x0080 = 5 | ACIERTO | bus: —
+  P0: E→M  P1: I  P2: I
+  dato desde P0 (local): 0; nuevo valor: 5
+[3] P0 R 0x0080 | ACIERTO | bus: —
+  P0: M  P1: I  P2: I
+  dato desde P0 (local): 5
+[4] P0 W 0x0080 = 6 | ACIERTO | bus: —
+  P0: M  P1: I  P2: I
+  dato desde P0 (local): 5; nuevo valor: 6
+{'accesos': 4, 'aciertos': 3, 'fallos': 1, 'busrd': 1, 'busrdx': 0, 'busupgr': 0, 'intervenciones': 0, 'invalidaciones': 0, 'act_memoria': 0, 'writebacks': 0, 'fallos_escritura': 0, 'trafico_bytes': 36}
