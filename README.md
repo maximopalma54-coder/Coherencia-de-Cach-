@@ -1,27 +1,74 @@
-# Simulador de coherencia MSI, MESI y MOESI
-Python 3.10 o posterior. No requiere paquetes externos. Ejecutar desde esta carpeta.
+
+Simulador académico desarrollado en **Python** para comparar los protocolos de coherencia **MSI, MESI y MOESI** en un sistema multiprocesador con memoria compartida.
+
+Permite analizar accesos a caché, cambios de estado y tráfico de coherencia a partir de trazas de lectura y escritura.
+
+## Características
+
+- **2 a 16 procesadores**, cada uno con caché privada de correspondencia directa.
+- Tamaño de caché y de bloque configurables.
+- Políticas **write-back** y **write-allocate**; bus compartido atómico.
+- Protocolos **MSI**, **MESI** y **MOESI**.
+- Ejecución en modo resumen y seguimiento paso a paso.
+- Contadores de aciertos, fallos, mensajes de bus, invalidaciones, intervenciones y tráfico; resultados en CSV según la configuración del proyecto.
+
+## Requisitos e instalación
+Se necesita **Python 3**. Descarga el archivo .zip, extrae en una carpeta y abre una terminal en la carpeta donde esté `main.py`.
 
 ```bash
-python main.py --protocolo MSI --traza traces/T1.txt --modo paso
-python main.py --protocolo MESI --traza traces/T1.txt --modo paso
-python main.py --protocolo MOESI --traza traces/T1.txt --modo paso
-python main.py --protocolo MOESI --traza traces/T1.txt --modo resumen
-python -m unittest discover -s tests -v
-python main.py --procs 4 --cache 8192 --bloque 32 --protocolo MOESI --traza traces/synthetic42.txt --generar --semilla 42 --csv results/summary.csv
+python --version
+python main.py --help
 ```
-Los CSV agregan una fila por ejecución. Las trazas de referencia usan 3 procesadores, caché de 1024 B y bloque de 32 B. La generación usa probabilidades entre 0 y 1. El modo paso muestra estados del bloque solicitado y eventos; el resumen exporta CSV. El verificador comprueba el bloque solicitado y el desalojado. El bus usa memoria si no existe una copia en M u O. La opción interna skip_invalidation solo se activa en una prueba negativa. No se fuerza un vaciado de cachés al terminar, siguiendo los contadores de referencia.
 
-Módulos: main/config (entrada), trace_reader/trace_generator (trazas), cache/memory (almacenamiento), protocols (reglas), bus (snooping), simulator (motor), verifier (invariantes), metrics (estadísticas). MESI extiende las reglas de MSI; MOESI extiende MESI. resolve_fill resuelve E o S según la presencia de otras copias. Los tres protocolos comparten el mismo motor. results/validation.csv contiene 15 ejecuciones, results/*_steps.txt contiene sus trazas detalladas y results/tests.txt contiene el resultado de las pruebas automatizadas. results/synthetic.csv contiene una ejecución por protocolo con la misma traza de 100000 accesos y semilla 42, como comprobación preliminar. Los tres experimentos completos quedan pendientes.
+Con el archivo `requirements.txt`, instala las dependencias con:
 
-Uso de IA: código desarrollado con asistencia de ChatGPT y verificado con pruebas automatizadas de referencia, negativas y de reproducibilidad. El equipo deberá revisar, comprender y declarar el uso en su reporte, y registrar sus contribuciones reales en Git.
+```bash
+python -m pip install -r requirements.txt
+```
 
-## Experimentos completos
-Desde la carpeta que contiene main.py:
+## Cómo ejecutar el simulador
 
-    python -m pip install -r requirements.txt
-    python -m experiments.run_all
+El siguiente es el comando de ejecución documentado para el proyecto:
 
-Para ejecutar solo un experimento: `python -m experiments.run_all --experimento 1` (o 2 o 3).
-Los CSV, trazas y gráficas quedan en results/experiment_1, experiment_2 y experiment_3.
-La ejecución por defecto usa 100000 accesos y cinco semillas en E1 y E3; E2 usa 1000 escrituras por procesador. Los CSV de cada experimento se reemplazan al repetirlo; guarde una copia si necesita conservarlos. La opción --salida permite usar otra carpeta.
-Para una prueba rápida (no válida como experimento final): `python -m experiments.run_all --accesos 100 --repeticiones 2 --salida results/prueba_rapida`.
+```bash
+python main.py --procs 3 --cache 1024 --bloque 32 --protocolo MESI --modo resumen --traza traces/T2.txt
+```
+
+| Parámetro | Descripción |
+|---|---|
+| `--procs` | Número de procesadores (2–16). |
+| `--cache` | Tamaño de cada caché en bytes. |
+| `--bloque` | Tamaño de bloque en bytes. |
+| `--protocolo` | `MSI`, `MESI` o `MOESI`. |
+| `--modo` | Forma de visualizar la ejecución (por ejemplo, `resumen`). |
+| `--traza` | Ruta al archivo de operaciones. |
+
+Para comparar los protocolos, ejecuta **la misma traza y configuración** cambiando solo `--protocolo`.
+
+## Formato de las trazas
+
+Cada línea indica el **procesador**, la **operación** (`R` lectura, `W` escritura), la **dirección** y, si es escritura, el **valor**. Los procesadores se numeran desde `P0`.
+
+Crea `traces/T2.txt` con este contenido:
+
+```text
+# Accesos privados a un bloque
+P0 R 0x0080
+P0 W 0x0080 5
+P0 R 0x0080
+P0 W 0x0080 6
+```
+
+Las instrucciones se procesan en el orden del archivo. Se ignoran comentarios y líneas vacías según el lector de trazas descrito en el proyecto.
+
+## Protocolos implementados
+
+| Protocolo | Estados | Diferencia principal |
+|---|---|---|
+| **MSI** | M, S, I | Requiere exclusividad antes de escribir. |
+| **MESI** | M, E, S, I | `E` permite escribir un bloque privado sin mensaje adicional. |
+| **MOESI** | M, O, E, S, I | `O` permite compartir un dato modificado sin actualizar de inmediato la memoria. |
+
+## Resultados e interpretación
+
+El simulador registra **hits/misses**, solicitudes `BusRd`, `BusRdX`, `BusUpgr`, invalidaciones, intervenciones, actualizaciones de memoria, *writebacks* y **tráfico en bytes**.
