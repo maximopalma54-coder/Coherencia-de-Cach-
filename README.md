@@ -13,8 +13,7 @@ Permite analizar accesos a caché, cambios de estado y tráfico de coherencia a 
 - Contadores de aciertos, fallos, mensajes de bus, invalidaciones, intervenciones y tráfico; resultados en CSV según la configuración del proyecto.
 
 ## Requisitos e instalación
-
-Se necesita **Python 3**. Descarga el repositorio y abre una terminal en la carpeta donde esté `main.py`.
+Se necesita **Python 3**. Descarga el archivo .zip, extrae en una carpeta y abre una terminal en la carpeta donde esté `main.py`.
 
 ```bash
 python --version
